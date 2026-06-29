@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <h1 class="hero-title">
+                    Organize Your Life Beautifully 🌿
+                </h1>
+
+                <p class="hero-text">
+                    TaskFlow helps you manage your daily tasks,
+                    deadlines and priorities with a clean,
+                    elegant experience.
+                </p>
+
+                <a href="{% url 'task_list' %}" class="main-btn">
+                    Get Started
+                </a>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+                <img
+                    src="https://cdn-icons-png.flaticon.com/512/3209/3209265.png"
+                    class="img-fluid"
+                    width="450"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,255 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Tasks
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="mb-5">
+
+        <h2 class="fw-bold">
+            Welcome, {{ user.username }} 🌿
+        </h2>
+
+        <p class="text-muted">
+            Stay productive and organized today.
+        </p>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row mb-5">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="custom-card text-center">
+
+                <h3>{{ total_tasks }}</h3>
+
+                <p class="text-muted mb-0">
+                    Total Tasks
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="custom-card text-center">
+
+                <h3>{{ completed_tasks }}</h3>
+
+                <p class="text-muted mb-0">
+                    Completed
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="custom-card text-center">
+
+                <h3>{{ pending_tasks }}</h3>
+
+                <p class="text-muted mb-0">
+                    Pending
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Search + Add Button -->
+
+    <div class="row mb-4">
+
+    <div class="col-md-5">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="🔍 Search tasks..."
+                value="{{ search_query }}"
+            >
+
+        </form>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <form method="GET">
+
+            <select
+                name="status"
+                class="form-select"
+                onchange="this.form.submit()"
+            >
+
+                <option value="all"
+                    {% if status_filter == 'all' %}
+                        selected
+                    {% endif %}
+                >
+                    All Tasks
+                </option>
+
+                <option value="completed"
+                    {% if status_filter == 'completed' %}
+                        selected
+                    {% endif %}
+                >
+                    Completed
+                </option>
+
+                <option value="pending"
+                    {% if status_filter == 'pending' %}
+                        selected
+                    {% endif %}
+                >
+                    Pending
+                </option>
+
+            </select>
+
+        </form>
+
+    </div>
+
+    <div class="col-md-4 text-end">
+
+        <a
+            href="{% url 'create_task' %}"
+            class="main-btn"
+        >
+            + Add Task
+        </a>
+
+    </div>
+
+</div>
+
+    {% if tasks %}
+
+        <div class="row">
+
+            {% for task in tasks %}
+
+            <div class="col-md-6 col-lg-4 mb-4">
+
+                <div class="custom-card h-100">
+
+                    <div class="d-flex justify-content-between">
+
+                        <h5 class="fw-bold">
+                            {{ task.title }}
+                        </h5>
+
+                        {% if task.completed %}
+                            <span class="badge bg-success">
+                                Done
+                            </span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+                        {% endif %}
+
+                    </div>
+
+                    <p class="text-muted mt-3">
+                        {{ task.description|truncatechars:100 }}
+                    </p>
+
+                    <hr>
+
+                    <p>
+
+                        <strong>Priority:</strong>
+
+                        {% if task.priority == 'High' %}
+                            🔴 High
+                        {% elif task.priority == 'Medium' %}
+                            🟡 Medium
+                        {% else %}
+                            🟢 Low
+                        {% endif %}
+
+                    </p>
+
+                    {% if task.due_date %}
+
+                    <p>
+
+                        <strong>Due:</strong>
+
+                        {{ task.due_date }}
+
+                    </p>
+
+                    {% endif %}
+
+                    <div class="mt-4 d-flex gap-2">
+
+                        <a
+                            href="{% url 'update_task' task.id %}"
+                            class="btn btn-outline-success"
+                        >
+                            Edit
+                        </a>
+
+                        <a
+                            href="{% url 'delete_task' task.id %}"
+                            class="btn btn-outline-danger"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="custom-card text-center p-5">
+
+            <h3>
+                No tasks found 🌱
+            </h3>
+
+            <p class="text-muted">
+                Create your first task and start organizing your day.
+            </p>
+
+            <a
+                href="{% url 'create_task' %}"
+                class="main-btn"
+            >
+                Create Task
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,131 @@
+/* Google Font */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FEFAE0;
+    color: #2C3639;
+}
+
+/* Navbar */
+.custom-navbar {
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    color: #4F6F52 !important;
+    font-size: 28px;
+}
+
+.nav-link {
+    color: #2C3639 !important;
+    font-weight: 500;
+    margin-left: 15px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #4F6F52 !important;
+}
+
+.login-btn {
+    background: #4F6F52;
+    color: white !important;
+    border-radius: 10px;
+    padding: 8px 18px;
+}
+
+.login-btn:hover {
+    background: #3f5a42;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 60px;
+    font-weight: 700;
+    color: #2C3639;
+}
+
+.hero-text {
+    color: #666;
+    font-size: 18px;
+    margin: 25px 0;
+}
+
+.main-btn {
+    background: #4F6F52;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    background: #3f5a42;
+}
+
+/* Cards */
+.custom-card {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.custom-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Footer */
+.footer-section {
+    background: white;
+    padding: 25px;
+    margin-top: 100px;
+    text-align: center;
+}
+/* Form Inputs */
+
+.form-control,
+.form-select {
+
+    border-radius: 12px;
+    border: 1px solid #d8d8d8;
+    padding: 12px;
+
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    border-color: #4F6F52;
+    box-shadow: 0 0 0 0.2rem rgba(79,111,82,0.15);
+
+}
+
+.save-btn {
+
+    background: #4F6F52;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+
+}
+
+.save-btn:hover {
+
+    background: #3d5941;
+    color: white;
+
+}
